@@ -41,9 +41,9 @@ Window [1, 3, 5] No negative integers, output is 0.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2.2 s  
+**Runtime:** 2.1 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-17T05:10:33.451Z  
+**Submitted:** 2026-12-17T05:25:14.557Z  
 
 ```java
 class Solution {
@@ -60,7 +60,7 @@ class Solution {
             if(arr[i]<0) pq.offer(i);
             int l=i-k+1;
             int r=k;
-            while(pq.isEmpty()==false && pq.peek()<l)  pq.poll();
+            if(pq.isEmpty()==false && pq.peek()<l)  pq.poll();
             if(pq.isEmpty()) ans.add(0);
             else{
                 ans.add(arr[pq.peek()]);
