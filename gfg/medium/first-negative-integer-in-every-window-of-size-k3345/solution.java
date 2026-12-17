@@ -12,7 +12,7 @@ class Solution {
             if(arr[i]<0) pq.offer(i);
             int l=i-k+1;
             int r=k;
-            while(pq.isEmpty()==false && pq.peek()<l)  pq.poll();
+            if(pq.isEmpty()==false && pq.peek()<l)  pq.poll();
             if(pq.isEmpty()) ans.add(0);
             else{
                 ans.add(arr[pq.peek()]);
