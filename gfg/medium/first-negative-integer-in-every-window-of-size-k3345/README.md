@@ -41,29 +41,29 @@ Window [1, 3, 5] No negative integers, output is 0.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2.1 s  
+**Runtime:** 2.03 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-17T05:25:14.557Z  
+**Submitted:** 2026-12-17T06:18:29.050Z  
 
 ```java
 class Solution {
     static List<Integer> firstNegInt(int arr[], int k) {
         // code here
-        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        Queue<Integer> pq = new LinkedList<>();
         List<Integer> ans=new ArrayList<>();
         for(int i=0;i<k;i++){
             if(arr[i]<0) pq.offer(i);
         }
         if(pq.isEmpty()) ans.add(0);
-        else ans.add(arr[pq.peek()]);
+        else ans.add(arr[pq.element()]);
         for(int i=k;i<arr.length;i++){
             if(arr[i]<0) pq.offer(i);
             int l=i-k+1;
             int r=k;
-            if(pq.isEmpty()==false && pq.peek()<l)  pq.poll();
+            if(pq.isEmpty()==false && pq.element()<l)  pq.poll();
             if(pq.isEmpty()) ans.add(0);
             else{
-                ans.add(arr[pq.peek()]);
+                ans.add(arr[pq.element()]);
             }
         }
         return ans;
